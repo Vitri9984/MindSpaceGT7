@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -45,3 +48,14 @@ jobs:
           name: MindSpace-GT7-APK
           path: MindSpace-GT7.apk
           retention-days: 90
+
+      - name: Publish Direct APK Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          gh release delete "$TAG" -y || true
+          git push origin ":refs/tags/$TAG" || true
+          gh release create "$TAG" MindSpace-GT7.apk \
+            --title "MindSpace GT7 v1.0.0" \
+            --notes "Direct unwrapped APK for Realme GT 7. Tap MindSpace-GT7.apk below to download and install."
