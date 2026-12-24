@@ -13,9 +13,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack project archive if present
+      - name: Unpack project archive
         run: |
-          if [ -f MindSpaceGT7-src.zip ] && [ ! -f app/build.gradle.kts ]; then
+          if [ -f MindSpaceGT7-src.txt ] && [ ! -f app/build.gradle.kts ]; then
+            base64 -d MindSpaceGT7-src.txt > MindSpaceGT7-src.zip
+            unzip -o MindSpaceGT7-src.zip
+          elif [ -f MindSpaceGT7-src.zip ] && [ ! -f app/build.gradle.kts ]; then
             unzip -o MindSpaceGT7-src.zip
           fi
 
